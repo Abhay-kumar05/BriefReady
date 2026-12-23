@@ -4,7 +4,8 @@ CodeWarriors India 2026, Round 2
 
 - Live review https://briefreaddyy.netlify.app/
 - Git repository [View Source Code] (https://github.com/Abhay-kumar05/BriefReady.git)
-- Project report https://briefready-neutron.nearbyredwood8.chatgpt.site/BriefReady.pdf
+- Project report  [BriefReady (1).pdf](https://github.com/user-attachments/files/36771480/BriefReady.1.pdf)
+
 
 ## Run locally
 
