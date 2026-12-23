@@ -2,10 +2,7 @@
 
 CodeWarriors India 2026, Round 2
 
-- Live review https://briefreaddyy.netlify.app/
-- Git repository [View Source Code] (https://github.com/Abhay-kumar05/BriefReady.git)
-- Project report  [BriefReady (1).pdf](https://github.com/user-attachments/files/36771480/BriefReady.1.pdf)
-
+[Live demo](https://briefreaddyy.netlify.app/) · [Source code](https://github.com/Abhay-kumar05/BriefReady) · [Project report (PDF)](./BriefReady.pdf)
 
 ## Run locally
 
