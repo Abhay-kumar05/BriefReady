@@ -1,0 +1,5 @@
+BriefReady optional on-device screenshot reader
+tesseract.js-core 6.1.2 (LSTM build), https://github.com/naptha/tesseract.js-core
+English language model from @tesseract.js-data/eng 1.0.0, 4.0.0_best_int
+https://github.com/tesseract-ocr/tessdata_fast
+Distributed under the Apache License 2.0. See LICENSE.txt.
