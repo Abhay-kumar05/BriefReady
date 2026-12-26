@@ -1,7 +1,7 @@
 // Only interface strings and generated templates are translated. Never translate raw quotes or edits.
 const BriefLanguage = (() => {
 const labels={
- 'Workspace':'Workspace','History':'History','Help':'Madad','New brief':'Naya brief',
+ 'WhatsApp screenshot':'WhatsApp ka screenshot','Workspace':'Workspace','History':'History','Help':'Madad','New brief':'Naya brief',
  'New project brief':'Naya project brief','Rename brief':'Naam badlo','Save':'Save karo','Export':'Export',
  'Download text':'Text download karo','Print or save PDF':'Print ya PDF save karo','Client request':'Client ka message',
  'Paste':'Paste karo','Clear':'Hatao','Edit':'Badlo','Project brief':'Project brief','Copy brief':'Brief copy karo',
@@ -19,7 +19,7 @@ const labels={
  'Confirmed requirements':'Pakka kya chahiye','Unclear wording':'Kya clear nahi hai','Missing decisions':'Kya tay karna hai',
  'Out of scope':'Kya nahi chahiye','Deliverables checklist':'Kaam ki checklist','Client questions':'Client se sawaal',
  'Confirmed':'Pakka','Unclear':'Clear nahi','Excluded':'Nahi chahiye','Missing':'Baaki',
- 'Findings':'Details','Checklist':'Checklist','Questions':'Sawaal','Copy questions':'Sawaal copy karo',
+ 'Findings':'Details','Checklist':'Checklist','Questions':'Sawaal','Changes':'Badlav',
  'Original request':'Client ka original message','Add':'Jodo','Edit item':'Item badlo','Delete':'Delete karo',
  'Done':'Ho gaya','Cancel':'Cancel','Open':'Kholo','Got it':'Samajh gaya','Save brief':'Brief save karo',
  'Project name':'Project ka naam','Rename':'Naam badlo','Save to history':'History mein save karo',
@@ -92,7 +92,7 @@ const examples=[
 const tips=[
  ['Message paste karo. ', 'English ya Hinglish mein website ki request likho ya example chuno. Private details hata kar Request check karo dabao.'],
  ['Details check karo. ', 'Underline ya quote par click karke client ke words dekho. Pencil se item badlo, doosri category mein bhejo ya delete karo.'],
- ['Reply banao. ', 'Checklist aur sawaal alag se check karo. Sawaal copy karo se sirf sawaal copy honge. Poore brief mein client ka message bhi hoga.'],
+ ['Reply banao. ', 'Bhejne se pehle draft mein saare baaki sawaal check kar lo.'],
  ['Khud decide karo kya save karna hai. ', 'Save karne par brief is browser ki History mein rahega. Is profile ka koi bhi user use dekh sakta hai. Refresh se unsaved draft hat jayega.']
 ]
 function localize(row,key){

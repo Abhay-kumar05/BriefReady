@@ -17,7 +17,7 @@ header{background:white;border-bottom:1px solid var(--border)}
 .bar,.row,.brand,nav,.tools,h2,.counter,#choices,#tabs,#legend,#hint,.item,.record,.sample,.tag{display:flex;align-items:center}
 .bar,.row,.counter{justify-content:space-between}
 .bar{width:92%;max-width:1400px;margin:auto;height:72px;gap:48px}
-.brand{font-size:1.4rem;font-weight:735;letter-spacing:-.06em;gap:9px}
+.brand{font-size:1.6875rem;font-weight:750;letter-spacing:-.0275em;gap:8px;flex:none}
 .brand img{width:32px;height:32px}
 nav{height:100%;gap:25px;margin-right:auto}
 nav button{height:100%;position:relative;padding:0 4px;border:0;border-radius:0;font-size:.92rem}
@@ -64,7 +64,7 @@ textarea{resize:vertical}
 #error,.danger{color:#b82c43}
 #run{width:100%;margin-top:15px;height:44px;font-size:.95rem;gap:13px}
 kbd{font:500 .76rem Inter,sans-serif;border-radius:4px;color:white;background:#ffffff20;padding:2px 6px;word-spacing:2px}
-#examples,#evidence{border-top:1px solid #eceef1;padding:19px 22px 18px}
+#examples{border-top:1px solid #eceef1;padding:19px 22px 18px}
 h3{font-size:.89rem;font-weight:585;color:#545d6b}
 #samples{display:grid;margin-top:10px;gap:6px}
 .sample{width:100%;text-align:left;justify-content:flex-start;border-radius:8px;gap:12px;padding:10px 8px;white-space:normal}
@@ -91,7 +91,7 @@ mark.active{outline:2px solid var(--blue);background:#dce8ff}
 #legend{margin-top:16px;gap:13px;flex-wrap:wrap}
 .tag{font-size:.8rem;gap:6px;color:#525b68}
 .tag:before{content:'';width:10px;height:10px;background:var(--wash);border:1px solid var(--tone);border-radius:3px}
-#evidence p,.small,.excerpt,#body p{font-size:.92rem;color:var(--sub);line-height:1.65;margin:8px 0 17px;overflow-wrap:anywhere}
+.small,.excerpt,#body p{font-size:.92rem;color:var(--sub);line-height:1.65;margin:8px 0 17px;overflow-wrap:anywhere}
 #tabs{padding:0 22px;gap:22px;border-bottom:1px solid #e9ebef}
 #tabs button{border-radius:0;padding:15px 0 12px;border:0;border-bottom:2px solid transparent;color:#68717f;background:none}
 #tabs button[aria-pressed=true]{border-bottom-color:var(--blue);color:var(--blue)}
@@ -146,12 +146,12 @@ select{appearance:none}
  main{max-width:640px;margin-top:22px;width:92%}.reviewing .input{position:static}
  #empty{padding:12px 18px 36px}
  .heading{flex-wrap:wrap;margin-bottom:17px;gap:12px}
- #evidence{padding:12px 17px}#info,#evidence h3{display:none}
+
  #hint{text-align:center;max-width:330px;margin:auto}
 }
 @media(max-width:680px){
  .bar{height:auto;width:92%;display:grid;grid-template-columns:1fr auto;gap:0;padding:12px 0 0}
- .brand{font-size:1.19rem;gap:6px}.brand img{width:26px;height:26px}
+ .brand{font-size:1.4375rem;gap:6px}.brand img{width:26px;height:26px}
  nav{grid-column:1/3;grid-row:2;margin:5px 0 0;gap:23px}
  nav button{font-size:.87rem;padding:12px 0 11px}
  #help span{display:none}#help{padding:6px}#help svg{width:19px;height:19px}
@@ -197,8 +197,10 @@ select{appearance:none}
 }
 @media(max-width:388px){nav button svg{display:none}.language button{padding:6px}.bar{width:96%}.head h2{gap:5px;font-size:.91rem}.head button{font-size:.79rem}.head{padding:0 12px}}
 
-/* Fit the canvas and its selection frame in the existing header. */
-#wordmark{width:5.66em;height:1.95em;margin-inline:-.28em;line-height:1.95;white-space:nowrap}
+/* The word sizes itself, including the final y. */
+#wordmark{display:flex;align-items:center;line-height:1.35;white-space:nowrap;color:#171a21;overflow:visible}
+@media(max-width:790px){.brand{font-size:1.4375rem}}
+@media(max-width:350px){.brand{font-size:1.1875rem;gap:4px}.brand img{width:23px;height:23px}}
 #samples{gap:6px}
 #samples .sample{min-height:50px;padding-inline:11px;border-radius:11px;border:1px solid #e6eaf1;background-color:#fff;box-shadow:0 1px 2px #15224705}
 #samples .spotlight-card{border:0;--spotlight-card-border:#e1e6ef!important}
@@ -207,8 +209,8 @@ select{appearance:none}
 @media(max-width:680px){
  #samples .sample{padding-inline:9px}
 }
-@media(max-width:360px){
- .brand{font-size:1.06rem}
+@media(min-width:351px) and (max-width:370px){
+ .brand{font-size:1.25rem}
  .bar .dark{padding-inline:6px}
 }
 @media(prefers-reduced-motion:reduce){

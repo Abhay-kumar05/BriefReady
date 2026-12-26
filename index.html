@@ -7,26 +7,32 @@
 <meta name="referrer" content="no-referrer">
 <title>BriefReady — Project workspace</title>
 <link rel="icon" href="mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="inter.woff2" crossorigin>
 <link rel="stylesheet" href="effects.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="panels.css">
+<link rel="stylesheet" href="workspace.css">
 <script defer src="engine.js"></script>
 <script defer src="icons.js"></script>
 <script defer src="language.js"></script>
+<script defer src="brief.js"></script>
+<script defer src="workflow.js"></script>
 <script defer src="app.js"></script>
+<script defer src="scan.js"></script>
 <script defer src="effects.js"></script>
 </head>
 <body>
 <header><div class="bar">
-<div class="brand"><img src="mark.svg" alt=""><div id="wordmark">BriefReady</div></div>
-<nav><button id="workspace" aria-current="page"><i data-i="panels-top-left"></i>Workspace</button><button id="history"><i data-i="history"></i>History</button></nav>
+<div class="brand"><img src="mark.svg" alt=""><div id="wordmark"><span class="tech-text" role="img" aria-label="BriefReady"><span style="--i:0">B</span><span style="--i:1">r</span><span style="--i:2">i</span><span style="--i:3">e</span><span style="--i:4">f</span><span style="--i:5">R</span><span style="--i:6">e</span><span style="--i:7">a</span><span style="--i:8">d</span><span style="--i:9">y</span></span></div></div>
+<nav><button id="history" aria-haspopup="dialog"><i data-i="history"></i>History<span class="badge" id="savedCount">0</span></button></nav>
 <div class="language" role="group" aria-label="Language"><button id="en" lang="en" aria-pressed="true">English</button><button id="hi" lang="hi-Latn" aria-pressed="false">Hinglish</button></div>
-<div class="tools"><button id="help" aria-label="Help"><i data-i="circle-question-mark"></i><span>Help</span></button><button class="dark" id="reset"><i data-i="plus"></i>New brief</button></div>
+<div class="tools"><button id="help" aria-label="Help"><i data-i="circle-question-mark"></i><span>Help</span></button><button class="outline" id="reset"><i data-i="plus"></i>New brief</button></div>
 </div></header>
 <main>
 <div class="row heading">
 <h1><button id="rename" title="Rename brief"><span id="title">New project brief</span><i data-i="pencil"></i></button></h1>
 <div class="tools">
+<button id="changes" class="outline" aria-haspopup="dialog" hidden>Changes</button>
 <button id="save" class="outline"><i data-i="bookmark"></i>Save</button>
 <div class="menu">
 <button id="export" class="outline" aria-expanded="false" aria-controls="options"><i data-i="download"></i>Export<i data-i="chevron-down"></i></button>
@@ -45,19 +51,18 @@
 <div class="editor">
 <textarea id="request" aria-describedby="error hint" placeholder="Paste a client email, chat or project request here…" autocomplete="off"></textarea>
 <div id="original" hidden></div>
-<div class="row counter"><span id="error" role="alert"></span><span id="count">0 / 4,000</span></div>
+<div class="row counter">
+<button id="scan" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.75"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>WhatsApp screenshot</button>
+<input type="file" id="shot" accept="image/png,image/jpeg,image/webp" hidden>
+<span id="error" role="alert"></span><span id="count">0 / 4,000</span></div>
 </div>
 <button class="primary" id="run"><span id="runLabel">Review request</span><kbd id="shortcut" aria-hidden="true">Ctrl ↵</kbd></button>
+<button type="button" id="cancelEdit" hidden>Cancel</button>
 <div id="legend" hidden></div>
 </form>
 <section id="examples">
 <h3>Try an example</h3>
 <div id="samples"></div>
-</section>
-<section id="evidence" hidden>
-<h3>Source notes</h3>
-<p id="info"></p>
-<button id="change" class="outline"><i data-i="square-pen"></i>Revise request</button>
 </section>
 </section>
 <section class="panel output" id="output" tabindex="-1" aria-label="Project brief">
@@ -86,7 +91,9 @@
 <h3>Your brief will appear here</h3>
 <p>Review a request to see confirmed requirements,<br class="wide"> open questions and a deliverables checklist.</p>
 </div>
+<div id="editBanner" hidden></div>
 <div id="review" hidden>
+<div id="summary"></div>
 <div id="tabs" role="group" aria-label="Brief sections"></div>
 <div id="groups"></div>
 </div>
